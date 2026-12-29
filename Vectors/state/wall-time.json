@@ -744,65 +744,65 @@
     },
     {
       "id": "state.civilday.havana.repeated-midnight-starts-at-first",
-      "description": "America/Havana falls back at 01:00 CDT to 00:00 CST on 2026-11-01, so 00:00-00:59 happens twice. start(2026-11-01) takes the earlier midnight, 00:00 -04:00 (04:00Z); a missing 2026-11-01 opens its gap there.",
+      "description": "America/Havana falls back at 01:00 CDT to 00:00 CST on 2025-11-02, so 00:00-00:59 happens twice. start(2025-11-02) takes the earlier midnight, 00:00 -04:00 (04:00Z); a missing 2025-11-02 opens its gap there.",
       "provenance": "RFC 0001 §4.1 start(in:) with repeated earlier; §4.6 missing-event windows",
       "input": {
         "location": {"latitude": 23.11, "longitude": -82.37, "timeZone": "America/Havana"},
         "source": {
           "expectedKinds": ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"],
           "rows": [
-            {"day": "2026-10-29", "times": {"fajr": "06:19", "sunrise": "07:36", "dhuhr": "13:15", "asr": "16:31", "maghrib": "18:54", "isha": "20:07"}},
-            {"day": "2026-10-30", "times": {"fajr": "06:19", "sunrise": "07:36", "dhuhr": "13:15", "asr": "16:31", "maghrib": "18:53", "isha": "20:06"}},
-            {"day": "2026-10-31", "times": {"fajr": "06:20", "sunrise": "07:37", "dhuhr": "13:15", "asr": "16:30", "maghrib": "18:52", "isha": "20:05"}},
-            {"day": "2026-11-02", "times": {"fajr": "05:21", "sunrise": "06:38", "dhuhr": "12:15", "asr": "15:29", "maghrib": "17:50", "isha": "19:04"}},
-            {"day": "2026-11-03", "times": {"fajr": "05:21", "sunrise": "06:38", "dhuhr": "12:15", "asr": "15:28", "maghrib": "17:50", "isha": "19:03"}}
+            {"day": "2025-10-30", "times": {"fajr": "06:19", "sunrise": "07:36", "dhuhr": "13:15", "asr": "16:31", "maghrib": "18:54", "isha": "20:07"}},
+            {"day": "2025-10-31", "times": {"fajr": "06:19", "sunrise": "07:36", "dhuhr": "13:15", "asr": "16:31", "maghrib": "18:53", "isha": "20:06"}},
+            {"day": "2025-11-01", "times": {"fajr": "06:20", "sunrise": "07:37", "dhuhr": "13:15", "asr": "16:30", "maghrib": "18:52", "isha": "20:05"}},
+            {"day": "2025-11-03", "times": {"fajr": "05:21", "sunrise": "06:38", "dhuhr": "12:15", "asr": "15:29", "maghrib": "17:50", "isha": "19:04"}},
+            {"day": "2025-11-04", "times": {"fajr": "05:21", "sunrise": "06:38", "dhuhr": "12:15", "asr": "15:28", "maghrib": "17:50", "isha": "19:03"}}
           ]
         },
-        "query": {"type": "events", "from": "2026-10-31T20:00:00-04:00", "through": "2026-11-02T06:00:00-05:00"}
+        "query": {"type": "events", "from": "2025-11-01T20:00:00-04:00", "through": "2025-11-03T06:00:00-05:00"}
       },
       "expected": {
         "events": [
-          {"day": "2026-10-31", "kind": "isha", "time": "2026-10-31T20:05:00-04:00", "iqama": null, "observance": "ordinary"},
-          {"day": "2026-11-02", "kind": "fajr", "time": "2026-11-02T05:21:00-05:00", "iqama": null, "observance": "ordinary"}
+          {"day": "2025-11-01", "kind": "isha", "time": "2025-11-01T20:05:00-04:00", "iqama": null, "observance": "ordinary"},
+          {"day": "2025-11-03", "kind": "fajr", "time": "2025-11-03T05:21:00-05:00", "iqama": null, "observance": "ordinary"}
         ],
         "coverage": {
-          "requested": ["2026-10-31T20:00:00-04:00", "2026-11-02T06:00:00-05:00"],
+          "requested": ["2025-11-01T20:00:00-04:00", "2025-11-03T06:00:00-05:00"],
           "known": [
-            ["2026-10-31T20:00:00-04:00", "2026-11-01T00:00:00-04:00"],
-            ["2026-11-02T05:21:00-05:00", "2026-11-02T06:00:00-05:00"]
+            ["2025-11-01T20:00:00-04:00", "2025-11-02T00:00:00-04:00"],
+            ["2025-11-03T05:21:00-05:00", "2025-11-03T06:00:00-05:00"]
           ],
           "gaps": [
-            {"start": "2026-11-01T00:00:00-04:00", "end": "2026-11-02T05:21:00-05:00", "day": "2026-11-01", "kinds": ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"], "reason": "noPublishedData"}
+            {"start": "2025-11-02T00:00:00-04:00", "end": "2025-11-03T05:21:00-05:00", "day": "2025-11-02", "kinds": ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"], "reason": "noPublishedData"}
           ]
         }
       }
     },
     {
       "id": "state.civilday.havana.day-containing-second-pass-of-midnight",
-      "description": "day(containing:) at 00:30 -05:00 on 2026-11-01 (the second pass through 00:30) is still 2026-11-01.",
+      "description": "day(containing:) at 00:30 -05:00 on 2025-11-02 (the second pass through 00:30) is still 2025-11-02.",
       "provenance": "RFC 0001 §4.1 init(containing:in:)",
       "input": {
         "location": {"latitude": 23.11, "longitude": -82.37, "timeZone": "America/Havana"},
         "source": {
           "expectedKinds": ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"],
           "rows": [
-            {"day": "2026-10-31", "times": {"fajr": "06:20", "sunrise": "07:37", "dhuhr": "13:15", "asr": "16:30", "maghrib": "18:52", "isha": "20:05"}},
-            {"day": "2026-11-01", "times": {"fajr": "05:20", "sunrise": "06:37", "dhuhr": "12:15", "asr": "15:29", "maghrib": "17:51", "isha": "19:04"}}
+            {"day": "2025-11-01", "times": {"fajr": "06:20", "sunrise": "07:37", "dhuhr": "13:15", "asr": "16:30", "maghrib": "18:52", "isha": "20:05"}},
+            {"day": "2025-11-02", "times": {"fajr": "05:20", "sunrise": "06:37", "dhuhr": "12:15", "asr": "15:29", "maghrib": "17:51", "isha": "19:04"}}
           ]
         },
-        "query": {"type": "dayContaining", "date": "2026-11-01T00:30:00-05:00"}
+        "query": {"type": "dayContaining", "date": "2025-11-02T00:30:00-05:00"}
       },
       "expected": {
         "availability": "available",
         "coverage": "complete",
         "isFriday": false,
         "events": [
-          {"day": "2026-11-01", "kind": "fajr", "time": "2026-11-01T05:20:00-05:00", "iqama": null, "observance": "ordinary"},
-          {"day": "2026-11-01", "kind": "sunrise", "time": "2026-11-01T06:37:00-05:00", "iqama": null, "observance": "ordinary"},
-          {"day": "2026-11-01", "kind": "dhuhr", "time": "2026-11-01T12:15:00-05:00", "iqama": null, "observance": "ordinary"},
-          {"day": "2026-11-01", "kind": "asr", "time": "2026-11-01T15:29:00-05:00", "iqama": null, "observance": "ordinary"},
-          {"day": "2026-11-01", "kind": "maghrib", "time": "2026-11-01T17:51:00-05:00", "iqama": null, "observance": "ordinary"},
-          {"day": "2026-11-01", "kind": "isha", "time": "2026-11-01T19:04:00-05:00", "iqama": null, "observance": "ordinary"}
+          {"day": "2025-11-02", "kind": "fajr", "time": "2025-11-02T05:20:00-05:00", "iqama": null, "observance": "ordinary"},
+          {"day": "2025-11-02", "kind": "sunrise", "time": "2025-11-02T06:37:00-05:00", "iqama": null, "observance": "ordinary"},
+          {"day": "2025-11-02", "kind": "dhuhr", "time": "2025-11-02T12:15:00-05:00", "iqama": null, "observance": "ordinary"},
+          {"day": "2025-11-02", "kind": "asr", "time": "2025-11-02T15:29:00-05:00", "iqama": null, "observance": "ordinary"},
+          {"day": "2025-11-02", "kind": "maghrib", "time": "2025-11-02T17:51:00-05:00", "iqama": null, "observance": "ordinary"},
+          {"day": "2025-11-02", "kind": "isha", "time": "2025-11-02T19:04:00-05:00", "iqama": null, "observance": "ordinary"}
         ]
       }
     },

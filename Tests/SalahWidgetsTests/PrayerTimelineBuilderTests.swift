@@ -211,7 +211,7 @@ extension PrayerTimelineBuilderTests {
     "repeated or skipped midnight and a skipped whole date produce one civil-day entry",
     arguments: [
       ("America/Havana", CivilDay(year: 2026, month: 3, day: 8)),
-      ("America/Havana", CivilDay(year: 2026, month: 11, day: 1)),
+      ("America/Havana", CivilDay(year: 2025, month: 11, day: 2)),
       ("Pacific/Apia", CivilDay(year: 2011, month: 12, day: 30)),
     ])
   func unusualDayBoundaries(_ identifier: String, _ day: CivilDay) throws {
